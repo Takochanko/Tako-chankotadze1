@@ -35,7 +35,7 @@ canvas{display:block;outline:none}
 <script>
 /* ===== 1. EDIT YOUR PORTFOLIO CONTENT HERE ===== */
 const CONTENT={
- hall:{name:"City Hall",tag:"About me",text:"Hi, I’m Tako, a Public Relations student who loves turning ideas into stories people remember.",items:["Education: Caucasus University","Programe:PR & Communication", Strengths: "creativity, critical thinking, teamwork","Values: curiosity, kindness, craft"]},
+ hall:{name:"City Hall",tag:"About me",text:"Hi, I’m Tako, a Public Relations student who loves turning ideas into stories people remember.",items:["Education: Caucasus University","Program: PR & Communication","Strengths: creativity, critical thinking, teamwork","Values: curiosity, kindness, craft"]},
  library:{name:"Knowledge Library",tag:"Learning & Inspiration",text:"I study Public Relations and Marketing at Caucasus University, where I am developing my knowledge of communication, branding, marketing strategies, and media. My studies help me improve my creativity, communication, and critical-thinking skills while preparing me for future opportunities in the PR and marketing field."},
  studio:{name:"Creative Studio",tag:"Ways to Achieve Goals",text:"I am currently focusing on my studies at Caucasus University, where I am developing my knowledge of Public Relations and Marketing. I try to gain new experiences, improve my communication and creative skills, and learn from every opportunity. I believe that small steps, hard work, and consistency will help me achieve my future goals. I am motivated to keep growing, challenge myself, and make the most of every opportunity that comes my way."},
  cinema:{name:"Cinema",tag:"Why PR",text:"I chose to study Public Relations because I have always been interested in communication, creativity, and the way people connect with each other. I enjoy expressing ideas, understanding different perspectives, and exploring how brands communicate with their audiences. PR combines creativity, strategy, and communication, which makes it an exciting field for me. I believe it will give me the opportunity to develop my skills and build a career where I can turn my ideas into meaningful projects."},
@@ -173,7 +173,7 @@ cyl(.26,.4,.75,"#f5a9c0",0,.55,0,H,16);sph(.3,skin,0,1.58,0,H);dome(.33,"#8d6e63
 /* ===== 8. CONTROLS, CAMERA, UI ===== */
 const keys={},P=new THREE.Vector3(0,0,-5),tgt=P.clone();let yaw=Math.PI/4,dist=44,distT=44,face=0,rot=0,moving=false,near=null,panelOpen=false;
 const card=document.getElementById("card"),panel=document.getElementById("panel");
-function openP(b){const c=CONTENT[b.id],q=s=>panel.querySelector(s);q("h2").textContent=c.name;q(".tag").textContent=c.tag;q(".txt").textContent=c.text;q("ul").innerHTML="";c.items.forEach(t=>{const l=document.createElement("li");l.textContent=t;q("ul").appendChild(l)});panel.hidden=false;panelOpen=true}
+function openP(b){const c=CONTENT[b.id],q=s=>panel.querySelector(s);q("h2").textContent=c.name;q(".tag").textContent=c.tag;q(".txt").textContent=c.text;q("ul").innerHTML="";(c.items||[]).forEach(t=>{const l=document.createElement("li");l.textContent=t;q("ul").appendChild(l)});panel.hidden=false;panelOpen=true}
 function closeP(){panel.hidden=true;panelOpen=false}
 addEventListener("keydown",e=>{keys[e.code]=true;if(e.code==="KeyE")panelOpen?closeP():near&&openP(near);if(e.code==="Escape")closeP();if(e.code.startsWith("Arrow")||e.code==="Space")e.preventDefault()});
 addEventListener("keyup",e=>keys[e.code]=false);addEventListener("blur",()=>{for(const k in keys)keys[k]=false});
